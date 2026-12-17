@@ -46,6 +46,9 @@ Everything to date; Concord's history begins 2026-10 with the commits below.
   flag, suggests the closest known one and points to `concord --help`, instead of Node's raw
   parser message (#581).
 - Register imports reject as-of times more than five minutes in the future (#100).
+- Choosing the other network while an asset page is open now switches to it and returns to the
+  overview. Before, the switcher jumped back to the asset's network and the overview opened on
+  the network you had just left (#874).
 
 ### Added
 

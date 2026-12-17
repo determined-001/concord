@@ -333,10 +333,13 @@ function Shell({ route }: { route: Route }) {
   }, [route.page]);
 
   const asset = data?.assets.find((a) => a.id === route.assetId);
-  // A link to an asset on the other network brings the switcher with it.
+  // A link to an asset on the other network brings the switcher with it. This follows the asset
+  // the address names, not the switcher: choosing the other network on an asset page navigates
+  // away on the next hashchange, and until then the page still names the old asset.
+  const assetNetwork = asset?.network;
   useEffect(() => {
-    if (asset && asset.network !== network) setNetwork(asset.network);
-  }, [asset, network, setNetwork]);
+    if (assetNetwork) setNetwork(assetNetwork);
+  }, [route.assetId, assetNetwork, setNetwork]);
 
   const shown = data?.assets.filter((a) => a.network === network) ?? [];
   const badge = (a: AssetSummary, key: TabKey) =>
